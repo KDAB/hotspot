@@ -10,6 +10,7 @@
 
 #include <QLineEdit>
 #include <QRegularExpression>
+#include <QScrollBar>
 #include <QTextEdit>
 #include <QVBoxLayout>
 
@@ -44,11 +45,18 @@ void PerfOutputWidgetText::addOutput(const QString& output)
     // this regex finds ansi escapes
     static const QRegularExpression regex(QStringLiteral("\\x1b\\[[0-9;]+m"));
 
+    auto scrollbar = m_perfOutputTextEdit->verticalScrollBar();
+    const bool atBottom = scrollbar->value() == scrollbar->maximum();
+
     QTextCursor cursor(m_perfOutputTextEdit->document());
     cursor.movePosition(QTextCursor::End);
 
     QString cleanOutput = output;
     cursor.insertText(cleanOutput.replace(regex, QString()));
+
+    if (atBottom) {
+        scrollbar->setValue(scrollbar->maximum());
+    }
 }
 
 void PerfOutputWidgetText::clear()

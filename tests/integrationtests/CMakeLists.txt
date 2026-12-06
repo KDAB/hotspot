@@ -31,6 +31,18 @@ endif()
 
 set_target_properties(tst_perfparser PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/${KDE_INSTALL_BINDIR}")
 
+ecm_add_test(
+    ../../src/perfoutputwidget.cpp
+    ../../src/perfoutputwidgettext.cpp
+    tst_perfoutputwidgettext.cpp
+    LINK_LIBRARIES
+    Qt::Test
+    Qt::Widgets
+    TEST_NAME
+    tst_perfoutputwidgettext
+)
+set_tests_properties(tst_perfoutputwidgettext PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=minimal")
+
 add_executable(
     dump_perf_data
     ../../src/models/data.cpp
