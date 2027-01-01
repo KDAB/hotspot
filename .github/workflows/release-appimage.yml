@@ -49,7 +49,7 @@ jobs:
         GH_TOKEN: ${{ github.token }}
 
     - name: Create release PR
-      uses: googleapis/release-please-action@v5.0.0
+      uses: googleapis/release-please-action@v5.0.4
       with:
         token: ${{ github.token }}
         release-type: simple
